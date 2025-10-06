@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Historial de préstamos</h2>
+<div class="card p-3">
+  {% for loan, items in loans %}
+    <div class="border rounded p-2 mb-2 bg-white">
+      <div class="d-flex justify-content-between">
+        <div>
+          <strong>#{{ loan.id }}</strong> - {{ loan.employee_name }} - <small class="text-muted">{{ loan.date }}</small> - <span class="badge bg-success">{{ loan.status }}</span>
+        </div>
+        <div>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('loan_print', loan_id=loan.id) }}" target="_blank">Imprimir</a>
+        </div>
+      </div>
+      <ul class="mb-0 mt-2">
+        {% for it in items %}
+          <li>{{ it.tool_name }} — Pedido: {{ it.quantity }} — Devuelto: {{ it.returned }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% else %}
+    <p class="text-muted">No hay préstamos en el historial.</p>
+  {% endfor %}
+</div>
+{% endblock %}

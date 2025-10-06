@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Devolución - Préstamo #{{ loan.id }}</h2>
+<div class="card p-3 mb-3">
+  <p><strong>Empleado:</strong> {{ loan.employee_name }} | <strong>Fecha:</strong> {{ loan.date }} | <strong>Estado:</strong> {{ loan.status }}</p>
+  <form method="post">
+    <table class="table">
+      <thead><tr><th>Herramienta</th><th>Pedido</th><th>Devuelto</th><th>Registrar devolución</th></tr></thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            <td>{{ it.tool_name }}</td>
+            <td>{{ it.quantity }}</td>
+            <td>{{ it.returned }}</td>
+            <td>
+              <input type="number" name="return_{{ it.id }}" min="0" max="{{ it.quantity - it.returned }}" class="form-control">
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div>
+      <button class="btn btn-primary">Registrar devoluciones</button>
+      <a class="btn btn-secondary" href="{{ url_for('loans') }}">Volver</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('loan_print', loan_id=loan.id) }}" target="_blank">Imprimir comprobante</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

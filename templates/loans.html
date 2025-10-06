@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Préstamos pendientes</h2>
+</div>
+<div class="card p-3 mb-4">
+  <form method="post" action="{{ url_for('add_loan') }}" id="loanForm">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label">Empleado</label>
+        <select name="employee_id" class="form-select" required>
+          <option value="">-- Seleccione empleado --</option>
+          {% for e in employees %}
+            <option value="{{ e.id }}">{{ e.name }} ({{ e.role }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <hr>
+    <h6>Herramientas a prestar</h6>
+    <table class="table" id="itemsTable">
+      <thead><tr><th>Herramienta</th><th>Cantidad</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <select name="tool_id[]" class="form-select" required>
+              <option value="">-- Seleccione herramienta --</option>
+              {% for t in tools %}
+                <option value="{{ t.id }}">{{ t.name }} (Stock: {{ t.stock }})</option>
+              {% endfor %}
+            </select>
+          </td>
+          <td><input name="quantity[]" type="number" min="1" class="form-control" required></td>
+          <td><button type="button" class="btn btn-sm btn-danger" onclick="removeRow(this)">Eliminar</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="mb-3">
+      <button type="button" class="btn btn-outline-primary" onclick="addRow()">Agregar herramienta</button>
+      <button type="submit" class="btn btn-success">Registrar préstamo</button>
+    </div>
+  </form>
+</div>
+<div class="card p-3">
+  <h5>Lista de préstamos pendientes</h5>
+  {% for loan, items in loans %}
+    <div class="border rounded p-2 mb-2 bg-white">
+      <div class="d-flex justify-content-between">
+        <div>
+          <strong>#{{ loan.id }}</strong> - {{ loan.employee_name }} - <small class="text-muted">{{ loan.date }}</small>
+        </div>
+        <div>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('loan_detail', loan_id=loan.id) }}">Ver / Devolver</a>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('loan_print', loan_id=loan.id) }}" target="_blank">Imprimir</a>
+        </div>
+      </div>
+      <ul class="mb-0 mt-2">
+        {% for it in items %}
+          <li>{{ it.tool_name }} — Pedido: {{ it.quantity }} — Devuelto: {{ it.returned }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% else %}
+    <p class="text-muted">No hay préstamos pendientes.</p>
+  {% endfor %}
+</div>
+{% endblock %}

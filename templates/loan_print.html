@@ -1,0 +1,50 @@
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Comprobante préstamo #{{ loan.id }}</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; }
+      .header { display:flex; justify-content:space-between; align-items:center; }
+      .company { font-weight:700; font-size:18px; }
+      table { width:100%; border-collapse: collapse; margin-top:12px; }
+      th, td { border:1px solid #ddd; padding:8px; text-align:left; }
+      th { background:#f4f4f4; }
+      .signature { margin-top:40px; display:flex; justify-content:space-between; }
+      .sign-box { width:45%; text-align:center; }
+      @media print {
+        .no-print { display:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="company">Suministros y Construcción de la Península</div>
+      <div class="meta">Comprobante de préstamo #{{ loan.id }}<br>{{ loan.date }}</div>
+    </div>
+    <p><strong>Empleado:</strong> {{ loan.employee_name }}</p>
+    <table>
+      <thead><tr><th>Herramienta</th><th>Cantidad prestada</th><th>Devuelto</th></tr></thead>
+      <tbody>
+        {% for it in items %}
+        <tr><td>{{ it.tool_name }}</td><td>{{ it.quantity }}</td><td>{{ it.returned }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="signature">
+      <div class="sign-box">
+        ___________________________<br>
+        Firma del encargado
+      </div>
+      <div class="sign-box">
+        ___________________________<br>
+        Firma del empleado
+      </div>
+    </div>
+    <div class="no-print" style="margin-top:20px;">
+      <button onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </body>
+</html>

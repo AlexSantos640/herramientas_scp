@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editar empleado</h2>
+<div class="card p-3">
+  <form method="post" action="{{ url_for('edit_employee', emp_id=emp.id) }}" class="row g-2">
+    <div class="col-md-6">
+      <input name="name" class="form-control" value="{{ emp.name }}" required>
+    </div>
+    <div class="col-md-4">
+      <input name="role" class="form-control" value="{{ emp.role }}">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Guardar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+-- schema.sql
+CREATE TABLE IF NOT EXISTS employees (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    role TEXT
+);
+
+CREATE TABLE IF NOT EXISTS tools (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    stock INTEGER DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS loans (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    employee_id INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    status TEXT DEFAULT 'pendiente',
+    FOREIGN KEY(employee_id) REFERENCES employees(id)
+);
+
+CREATE TABLE IF NOT EXISTS loan_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    loan_id INTEGER NOT NULL,
+    tool_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    returned INTEGER DEFAULT 0,
+    FOREIGN KEY(loan_id) REFERENCES loans(id),
+    FOREIGN KEY(tool_id) REFERENCES tools(id)
+);
